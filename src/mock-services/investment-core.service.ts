@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { AuthService } from './auth.service';
 
 /**
  * ============================================
@@ -8,19 +9,25 @@ import { Injectable } from '@nestjs/common';
  * This service simulates a legacy Investment Core system.
  * In production, this would make HTTP calls to an external API.
  *
- * Note: This service returns data in a different shape than BankCoreService.
- * Hint: Check src/interfaces for the typed representation of this data.
+ * Note: This service requires authentication.
  */
 @Injectable()
 export class InvestmentCoreService {
   private failureRate = 0.1;
 
+  constructor(private readonly authService: AuthService) {}
+
   /**
    * Fetches all investment holdings for the user.
-   * Simulates network delay.
+   * 
+   * @param token - Authentication token from AuthService
    */
-  async getHoldings(): Promise<any> {
+  async getHoldings(token: string): Promise<any> {
     await this.delay(150);
+
+    if (!this.authService.validateToken(token)) {
+      throw new Error('UNAUTHORIZED: Invalid or missing authentication token');
+    }
 
     if (Math.random() < this.failureRate) {
       throw new Error(

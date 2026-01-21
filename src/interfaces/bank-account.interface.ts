@@ -1,9 +1,9 @@
 /**
- * Represents a bank account balance from the BankCoreService.
- * This is the typed representation of the data returned by getBalances().
+ * Represents a bank account from the core system.
+ * Note: The actual API response may vary.
  */
 export interface BankAccount {
   accountId: string;
-  amount: number;
+  amount: unknown;
   currency: string;
 }

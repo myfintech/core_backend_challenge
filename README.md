@@ -1,4 +1,4 @@
-# Backend Engineer Challenge: Portfolio Aggregator
+# Coding Challenge: Portfolio Aggregator
 
 ## Welcome
 
@@ -25,7 +25,7 @@ npm start
 
 ## The Task
 
-Implement the `ValuationService` to aggregate financial data from two legacy systems and calculate the total portfolio value in a requested currency.
+Implement the `ValuationService` to aggregate financial data from multiple internal services and calculate the total portfolio value in a requested currency.
 
 ### The Endpoint
 
@@ -33,7 +33,7 @@ Implement the `ValuationService` to aggregate financial data from two legacy sys
 GET /valuation/:targetCurrency
 ```
 
-**Example:** `GET http://localhost:3000/valuation/USD`
+**Example:** `GET http://localhost:5555/valuation/USD`
 
 **Expected Response:**
 ```json
@@ -42,7 +42,6 @@ GET /valuation/:targetCurrency
   "totalValue": 114979.13,
   "assets": [
     { "source": "bank", "identifier": "CHK-001", "amount": 4250.75, "currency": "USD" },
-    { "source": "bank", "identifier": "SAV-001", "amount": 12500.00, "currency": "USD" },
     { "source": "investment", "identifier": "BTC", "amount": 0.85, "currency": "BTC" },
     ...
   ]
@@ -53,18 +52,16 @@ GET /valuation/:targetCurrency
 
 ## Requirements
 
-1. **Fetch data** from both `BankCoreService` and `InvestmentCoreService`
-2. **Normalize** the different response shapes into a unified `NormalizedAsset[]` format
-3. **Convert** all values to the requested target currency using `ExchangeService`
-4. **Calculate** and return the total portfolio value
-5. **Handle** invalid input appropriately
-6. **Consider** what happens when things go wrong
+1. Aggregate data from all available sources
+2. Normalize into the `NormalizedAsset` format (see `src/interfaces/`)
+3. Convert all values to the requested target currency
+4. Return the total portfolio value
 
 ---
 
 ## What You Need To Implement
 
-Open **`src/valuation/valuation.service.ts`** and implement the methods marked with `TODO`.
+Open **`src/valuation/valuation.service.ts`** and implement the `getValuation` method.
 
 ---
 
@@ -75,60 +72,40 @@ src/
 ├── main.ts                         # App entry point
 ├── app.module.ts                   # Root module
 │
-├── interfaces/                     # TYPE DEFINITIONS (reference these)
-│   ├── bank-account.interface.ts
-│   ├── holding.interface.ts
+├── interfaces/                     # Type definitions
 │   └── normalized-asset.interface.ts
 │
-├── mock-services/                  # DO NOT MODIFY
-│   ├── bank-core.service.ts        # Returns bank account balances
-│   ├── investment-core.service.ts  # Returns crypto holdings
-│   └── exchange.service.ts         # Returns exchange rates
+├── mock-services/                  # DO NOT MODIFY - explore these to understand the APIs
+│   ├── auth.service.ts
+│   ├── bank-core.service.ts
+│   ├── investment-core.service.ts
+│   └── exchange.service.ts
 │
 └── valuation/                      # YOUR CODE GOES HERE
-    ├── valuation.controller.ts     # Endpoint (already wired up)
-    ├── valuation.service.ts        # Implement this file
-    └── valuation.service.spec.ts   # Tests for verification
+    ├── valuation.controller.ts
+    ├── valuation.service.ts        # Implement this
+    └── valuation.service.spec.ts   # Tests
 ```
 
 ---
 
 ## Available Services
 
-### BankCoreService
+The following services are injected into `ValuationService`. Explore their implementations to understand how to use them.
 
-```typescript
-getBalances(): Promise<any>  // Returns bank account data
-```
-
-### InvestmentCoreService
-
-```typescript
-getHoldings(): Promise<any>  // Returns investment holdings
-```
-
-### ExchangeService
-
-```typescript
-getRate(from: string, to: string): number  // Returns conversion rate
-getSupportedCurrencies(): string[]         // Returns supported currency codes
-```
-
-Take time to understand what these services return. The mock services simulate real-world legacy systems, which means the data may not always be clean or consistent.
+- `AuthService`
+- `BankCoreService`
+- `InvestmentCoreService`
+- `ExchangeService`
 
 ---
 
 ## Running Tests
 
 ```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
+npm test              # Run all tests
+npm run test:watch    # Watch mode
 ```
-
-The test suite will verify your implementation handles various scenarios correctly.
 
 ---
 
@@ -136,10 +113,10 @@ The test suite will verify your implementation handles various scenarios correct
 
 After completing your implementation, be prepared to discuss:
 
-1. How did you approach fetching data from multiple sources?
-2. What trade-offs did you make in your implementation?
-3. How would this service need to change to handle 1000 requests/second?
-4. What would you add if you had more time?
+1. How did you approach the problem?
+2. What challenges did you encounter?
+3. What trade-offs did you make?
+4. How would this change at scale?
 
 ---
 

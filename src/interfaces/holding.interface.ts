@@ -1,15 +1,8 @@
 /**
- * Represents the response shape from the InvestmentCoreService.
- * The data property contains a map of asset symbols to quantities.
- */
-export interface HoldingsResponse {
-  data: Record<string, number>;
-}
-
-/**
- * Represents a single investment holding after extraction.
+ * Represents investment holdings.
+ * Note: The actual API response structure may differ.
  */
 export interface Holding {
   symbol: string;
-  quantity: number;
+  quantity: unknown;
 }

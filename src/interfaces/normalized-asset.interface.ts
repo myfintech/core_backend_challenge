@@ -1,10 +1,6 @@
 /**
- * A normalized representation of any asset (bank balance or investment).
- * Use this interface to unify different data shapes into a common format.
- * 
- * Example:
- * - Bank account: { source: 'bank', identifier: 'A1', amount: 1250.50, currency: 'USD' }
- * - Crypto holding: { source: 'investment', identifier: 'BTC', amount: 0.05, currency: 'BTC' }
+ * A normalized representation of any asset.
+ * This is the target format for your implementation.
  */
 export interface NormalizedAsset {
   source: 'bank' | 'investment';
@@ -14,7 +10,7 @@ export interface NormalizedAsset {
 }
 
 /**
- * The response DTO for the valuation endpoint.
+ * The response format for the valuation endpoint.
  */
 export interface ValuationResponse {
   targetCurrency: string;
