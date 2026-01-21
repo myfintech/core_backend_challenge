@@ -1,4 +1,4 @@
-# Backend Engineer Challenge: Portfolio Aggregator
+# Coding Challenge: Portfolio Aggregator
 
 ## Welcome
 
