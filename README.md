@@ -113,22 +113,4 @@ npm run test:watch    # Watch mode
 
 ---
 
-## Discussion Questions
-
-After completing your implementation, be prepared to discuss:
-
-1. If these services had very large datasets, would your solution still work? What would need to change?
-
-2. How do you handle service outages?
-
-3. Are there edge cases you can think of that you haven't handled so far? How would you handle those?
-
-4. What changes might you make to add more sources of account data?
-
-5. How would you handle a high throughput scenario with many requests a second?
-
-6. Are there any test cases you would modify or add?
-
----
-
 **Feel free to ask clarifying questions about the requirements.**
