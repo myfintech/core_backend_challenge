@@ -26,7 +26,7 @@ Legacy banking core system API. Returns customer bank account data.
 
 #### `getBalances(page?: number, pageSize?: number)`
 
-Fetches bank account balances. Results are paginated.
+**Returns:** Bank account balances. Results are paginated.
 
 
 ---
