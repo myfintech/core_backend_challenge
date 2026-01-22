@@ -125,6 +125,8 @@ After completing your implementation, be prepared to discuss:
 
 5. How would you handle a high throughput scenario with many requests a second?
 
+6. Are there any test cases you would modify or add?
+
 ---
 
 **Feel free to ask clarifying questions about the requirements.**
