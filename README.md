@@ -35,6 +35,8 @@ GET /valuation/:targetCurrency
 
 **Example:** `GET http://localhost:5555/valuation/USD`
 
+**Valid Currencies:** USD, GBP, EUR, BTC, ETH, DOGE, SOL, ADA
+
 **Expected Response:**
 ```json
 {
