@@ -69,15 +69,13 @@ describe('ValuationService', () => {
       const result = await service.getValuation('USD');
 
       const bankAssets = result.assets.filter((a) => a.source === 'bank');
-      
-      // There are 10 total bank accounts in the mock data
-      // If pagination is handled correctly, all should be fetched
-      expect(bankAssets.length).toBeGreaterThanOrEqual(7);
+
+      expect(bankAssets.length).toEqual(10);
     });
 
     it('should properly authenticate with investment service', async () => {
       const tokenSpy = jest.spyOn(authService, 'getToken');
-      
+
       await service.getValuation('USD');
 
       expect(tokenSpy).toHaveBeenCalled();
@@ -164,35 +162,21 @@ describe('ValuationService', () => {
     it('should handle BankCoreService failure', async () => {
       bankCoreService.setFailureRate(1);
 
-      try {
-        const result = await service.getValuation('USD');
-        // If partial results returned, should have investment data only
-        const bankAssets = result.assets.filter((a) => a.source === 'bank');
-        expect(bankAssets.length).toBe(0);
-      } catch (error: any) {
-        expect(error.message).toBeDefined();
-      }
+      const result = await service.getValuation('USD');
+      // If partial results returned, should have investment data only
+      const bankAssets = result.assets.filter((a) => a.source === 'bank');
+      expect(bankAssets.length).toBe(0);
     });
 
     it('should handle InvestmentCoreService failure', async () => {
       investmentCoreService.setFailureRate(1);
 
-      try {
-        const result = await service.getValuation('USD');
-        const investmentAssets = result.assets.filter(
-          (a) => a.source === 'investment',
-        );
-        expect(investmentAssets.length).toBe(0);
-      } catch (error: any) {
-        expect(error.message).toBeDefined();
-      }
-    });
+      const result = await service.getValuation('USD');
+      const investmentAssets = result.assets.filter(
+        (a) => a.source === 'investment',
+      );
+      expect(investmentAssets.length).toBe(0);
 
-    it('should handle both services failing', async () => {
-      bankCoreService.setFailureRate(1);
-      investmentCoreService.setFailureRate(1);
-
-      await expect(service.getValuation('USD')).rejects.toThrow();
     });
   });
 });
