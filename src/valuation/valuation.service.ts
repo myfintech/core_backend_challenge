@@ -22,7 +22,7 @@ export class ValuationService {
     private readonly bankCoreService: BankCoreService,
     private readonly investmentCoreService: InvestmentCoreService,
     private readonly exchangeService: ExchangeService,
-  ) {}
+  ) { }
 
   /**
    * Calculates the total portfolio valuation in the specified target currency.

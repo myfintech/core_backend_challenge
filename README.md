@@ -75,11 +75,12 @@ src/
 ├── interfaces/                     # Type definitions
 │   └── normalized-asset.interface.ts
 │
-├── mock-services/                  # DO NOT MODIFY - explore these to understand the APIs
-│   ├── auth.service.ts
-│   ├── bank-core.service.ts
-│   ├── investment-core.service.ts
-│   └── exchange.service.ts
+├── mock-services/                  # DO NOT MODIFY
+│   ├── API_DOCUMENTATION.md        # ⭐ SERVICE DOCUMENTATION - Read this!
+│   ├── auth.service.ts             # API Stub
+│   ├── bank-core.service.ts        # API Stub
+│   ├── investment-core.service.ts  # API Stub
+│   └── exchange.service.ts         # API Stub
 │
 └── valuation/                      # YOUR CODE GOES HERE
     ├── valuation.controller.ts
@@ -89,14 +90,15 @@ src/
 
 ---
 
-## Available Services
+## API Documentation
 
-The following services are injected into `ValuationService`. Explore their implementations to understand how to use them.
+**Important:** Refer to **`src/mock-services/API_DOCUMENTATION.md`** for details on how to use the available services.
 
-- `AuthService`
-- `BankCoreService`
-- `InvestmentCoreService`
-- `ExchangeService`
+The services are:
+- `AuthService` - Authentication
+- `BankCoreService` - Bank account data
+- `InvestmentCoreService` - Investment holdings
+- `ExchangeService` - Currency conversion rates
 
 ---
 
@@ -113,10 +115,15 @@ npm run test:watch    # Watch mode
 
 After completing your implementation, be prepared to discuss:
 
-1. How did you approach the problem?
-2. What challenges did you encounter?
-3. What trade-offs did you make?
-4. How would this change at scale?
+1. If these services had very large datasets, would your solution still work? What would need to change?
+
+2. How do you handle service outages?
+
+3. Are there edge cases you can think of that you haven't handled so far? How would you handle those?
+
+4. What changes might you make to add more sources of account data?
+
+5. How would you handle a high throughput scenario with many requests a second?
 
 ---
 

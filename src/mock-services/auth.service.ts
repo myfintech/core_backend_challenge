@@ -1,33 +1,20 @@
+/**
+ * @see API_DOCUMENTATION.md for usage details
+ * @module mock-services
+ */
 import { Injectable } from '@nestjs/common';
 
-/**
- * ============================================
- * MOCK SERVICE - DO NOT MODIFY
- * ============================================
- *
- * Authentication service for internal APIs.
- */
+import { AuthService as _AuthService } from '../../lib/auth.service';
+
 @Injectable()
 export class AuthService {
-  private readonly validToken = 'inv_token_2024_secure';
+  private _impl = new _AuthService();
 
-  /**
-   * Retrieves an authentication token for accessing protected services.
-   * Tokens are valid for the duration of the request.
-   */
-  async getToken(): Promise<string> {
-    await this.delay(50);
-    return this.validToken;
+  getToken(): Promise<string> {
+    return this._impl.getToken();
   }
 
-  /**
-   * Validates a token. Used internally by other services.
-   */
   validateToken(token: string): boolean {
-    return token === this.validToken;
-  }
-
-  private delay(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms));
+    return this._impl.validateToken(token);
   }
 }
