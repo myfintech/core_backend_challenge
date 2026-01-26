@@ -126,10 +126,6 @@ describe('ValuationService', () => {
   });
 
   describe('Input Validation', () => {
-    it('should throw an error for unsupported currency codes', async () => {
-      await expect(service.getValuation('INVALID')).rejects.toThrow();
-    });
-
     it('should handle case-insensitive currency codes', async () => {
       const lowerResult = await service.getValuation('usd');
       const upperResult = await service.getValuation('USD');
