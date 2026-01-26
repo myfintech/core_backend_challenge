@@ -4,5 +4,5 @@
  */
 export interface Holding {
   // BTC, ETH, etc...
-  [key: string]: any
+  [key: string]: any // amount
 }
