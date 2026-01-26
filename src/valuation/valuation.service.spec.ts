@@ -53,16 +53,25 @@ describe('ValuationService', () => {
       expect(Array.isArray(result.assets)).toBe(true);
     });
 
-    it('should include assets from both bank and investment sources', async () => {
+    it('should include assets from investment sources', async () => {
       const result = await service.getValuation('USD');
 
-      const bankAssets = result.assets.filter((a) => a.source === 'bank');
       const investmentAssets = result.assets.filter(
         (a) => a.source === 'investment',
       );
 
-      expect(bankAssets.length).toBeGreaterThan(0);
       expect(investmentAssets.length).toBeGreaterThan(0);
+    });
+
+    it('should include assets from bank sources', async () => {
+      const result = await service.getValuation('USD');
+
+      const bankAssets = result.assets.filter((a) => a.source === 'bank');
+      const investmentAssets = result.assets.filter(
+        (a) => a.source === 'bank',
+      );
+
+      expect(bankAssets.length).toBeGreaterThan(0);
     });
 
     it('should fetch ALL bank accounts (handling pagination)', async () => {
