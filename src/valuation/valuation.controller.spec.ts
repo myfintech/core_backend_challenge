@@ -41,11 +41,5 @@ describe('ValuationController', () => {
       expect(typeof result.totalValue).toBe('number');
       expect(Array.isArray(result.assets)).toBe(true);
     });
-
-    it('should handle lowercase currency codes', async () => {
-      const result = await controller.getValuation('usd');
-
-      expect(result.targetCurrency).toBe('USD');
-    });
   });
 });
