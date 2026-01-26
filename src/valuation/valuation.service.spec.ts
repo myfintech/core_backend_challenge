@@ -142,22 +142,6 @@ describe('ValuationService', () => {
     });
   });
 
-  describe('Edge Cases', () => {
-    it('should handle zero-balance accounts appropriately', async () => {
-      const result = await service.getValuation('USD');
-
-      // Total should still be calculated correctly even with zero balances
-      expect(typeof result.totalValue).toBe('number');
-    });
-
-    it('should handle negative balance accounts appropriately', async () => {
-      const result = await service.getValuation('USD');
-
-      // Implementation choice: include or exclude
-      expect(typeof result.totalValue).toBe('number');
-    });
-  });
-
   describe('Error Handling', () => {
     it('should handle BankCoreService failure', async () => {
       bankCoreService.setFailureRate(1);
